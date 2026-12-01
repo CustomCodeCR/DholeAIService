@@ -1,3 +1,7 @@
+## [1.9.3] - 2026-12-01
+
+- Offload pricing integrity tests and exact image builds to GitHub-hosted CI; verify image artifact checksums and commit tags before staging deployment. Preserve deployment gates.
+
 ## [1.9.2] - 2026-12-01
 
 - Route staging/production jobs to dedicated runner pools, coordinate shared host deployment leases and remove per-deploy image pruning. Preserve health checks, migrations and runtime contracts.

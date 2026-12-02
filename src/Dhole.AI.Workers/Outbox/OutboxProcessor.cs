@@ -5,6 +5,7 @@ using CustomCodeFramework.Messaging.Outbox.Processing;
 using CustomCodeFramework.Redis.Streams.Abstractions;
 using CustomCodeFramework.Redis.Streams.Messages;
 using Dhole.AI.Persistence.DbContexts;
+using Dhole.AI.Persistence.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Dhole.AI.Worker.Outbox;
@@ -117,6 +118,8 @@ internal sealed class OutboxProcessor(
 
     private string ResolveStreamName(string eventName)
     {
+        if (eventName == AnalyticsChange.EventName)
+            return AnalyticsChange.ResolveStream(configuration);
         if (eventName is "ai.execution.changed.v1" or "ai.emailjob.changed.v1")
             return "dhole.ai.realtime.v1";
         return configuration[$"Redis:Streams:Destinations:{eventName}"]

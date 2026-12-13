@@ -1,3 +1,7 @@
+## [5.0.0] - 2026-12-13 (breaking candidate batch 93)
+
+- Separate nine connection, model, profile and prompt-template read routes. Preserve handlers and mutation policies; migrate legacy grants once in Auth. CI/staging and token refresh required.
+
 ## [4.0.0] - 2026-12-13 (breaking candidate batch 92)
 
 - Separate 17 active AI execution, queue, maintenance and logistics REST permissions. Preserve handlers and gRPC/event contracts. Existing grants migrate in Auth; refresh JWTs and validate consumers in staging before promotion.

@@ -26,15 +26,15 @@ public static class AiProfileEndpoints
             .WithTags("AI Profiles")
             .RequireAuthorization();
 
-        group.MapGet("/", GetProfilesAsync).RequireScope(AiConstants.Scopes.ProfileView);
+        group.MapGet("/", GetProfilesAsync).RequireScope("dhole.ai.profiles.view");
 
         group
             .MapGet("/{profileId:guid}", GetProfileByIdAsync)
-            .RequireScope(AiConstants.Scopes.ProfileView);
+            .RequireScope("dhole.ai.profiles.view-detail");
 
         group
             .MapGet("/by-key/{key}", GetProfileByKeyAsync)
-            .RequireScope(AiConstants.Scopes.ProfileView);
+            .RequireScope("dhole.ai.profiles.view-by-key");
 
         group.MapPost("/", CreateProfileAsync).RequireScope(AiConstants.Scopes.ProfileCreate);
 

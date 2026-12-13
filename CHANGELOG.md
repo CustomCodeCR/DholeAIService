@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 44: breaking authorization for the AI internal route inventory; require the dedicated machine capability and retain explicit authentication. Preserve AI execution, model/provider, queue, file, gRPC and realtime contracts. Coordinated Gateway CI and authenticated staging pending; reconcile master-only changes before production promotion.
+
 ## [1.9.3] - 2026-12-01
 
 - Offload pricing integrity tests and exact image builds to GitHub-hosted CI; verify image artifact checksums and commit tags before staging deployment. Preserve deployment gates.

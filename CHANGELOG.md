@@ -1,3 +1,7 @@
+## [5.0.1] - 2026-12-13 (reconciliation candidate)
+
+- Preserve master freshness, hosted exact-image build, host lease and deployment SLO; retain candidate environment preparation, granular queue and document authorization, and machine credential separation. CI and coordinated staging pending.
+
 ## [5.0.0] - 2026-12-13 (breaking candidate batch 93)
 
 - Separate nine connection, model, profile and prompt-template read routes. Preserve handlers and mutation policies; migrate legacy grants once in Auth. CI/staging and token refresh required.
@@ -13,6 +17,10 @@
 ## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 44: breaking authorization for the AI internal route inventory; require the dedicated machine capability and retain explicit authentication. Preserve AI execution, model/provider, queue, file, gRPC and realtime contracts. Coordinated Gateway CI and authenticated staging pending; reconcile master-only changes before production promotion.
+
+## [1.9.4] - 2026-12-01
+
+- Selectively backport hosted exact-image builds, verified artifact download with retry, host lease, dedicated runner and SLO telemetry. Preserve existing master freshness and runtime gates.
 
 ## [1.9.3] - 2026-12-01
 

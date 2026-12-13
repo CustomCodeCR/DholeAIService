@@ -1,3 +1,7 @@
+## [3.0.0] - 2026-12-13 (breaking candidate batch 91)
+
+- Authenticate AI email payload, reconciliation and health requests using independent DataExtraction credentials. Disable redirects and canonicalize payload routes. Explicit credentials and coordinated CI/staging required.
+
 ## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 44: breaking authorization for the AI internal route inventory; require the dedicated machine capability and retain explicit authentication. Preserve AI execution, model/provider, queue, file, gRPC and realtime contracts. Coordinated Gateway CI and authenticated staging pending; reconcile master-only changes before production promotion.

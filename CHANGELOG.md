@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (breaking candidate batch 92)
+
+- Separate 17 active AI execution, queue, maintenance and logistics REST permissions. Preserve handlers and gRPC/event contracts. Existing grants migrate in Auth; refresh JWTs and validate consumers in staging before promotion.
+
 ## [3.0.0] - 2026-12-13 (breaking candidate batch 91)
 
 - Authenticate AI email payload, reconciliation and health requests using independent DataExtraction credentials. Disable redirects and canonicalize payload routes. Explicit credentials and coordinated CI/staging required.

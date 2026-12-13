@@ -24,19 +24,19 @@ public static class AiOperationsEndpoints
             .RequireAuthorization();
 
         group.MapGet("/state", GetStateAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionView);
+            .RequireScope("dhole.ai.operations.view-state");
         group.MapPost("/jobs/{jobId:guid}/cancel", CancelQueuedJobAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.jobs.cancel");
         group.MapPost("/jobs/{jobId:guid}/retry", RetryFailedJobAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.jobs.retry");
         group.MapPost("/redis/pending/clear", ClearRedisPendingAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.redis.clear-pending");
         group.MapPost("/redis/trim", TrimRedisStreamAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.redis.trim");
         group.MapPost("/mongo/execution-snapshots/purge", PurgeMongoSnapshotsAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.mongo.purge-execution-snapshots");
         group.MapPost("/ollama/models/{modelId:guid}/unload", UnloadOllamaModelAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.ollama.unload-model");
 
         return app;
     }

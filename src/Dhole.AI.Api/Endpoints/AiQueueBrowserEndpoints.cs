@@ -17,7 +17,7 @@ public static class AiQueueBrowserEndpoints
         app.MapGet("/api/ai/operations/jobs/search", BrowseAsync)
             .WithTags("AI Operations")
             .RequireAuthorization()
-            .RequireScope(AiConstants.Scopes.ExecutionView);
+            .RequireScope("dhole.ai.jobs.search");
         return app;
     }
 

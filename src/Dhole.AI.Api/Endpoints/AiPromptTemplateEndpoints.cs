@@ -27,11 +27,11 @@ public static class AiPromptTemplateEndpoints
 
         group
             .MapGet("/", GetPromptTemplatesAsync)
-            .RequireScope(AiConstants.Scopes.PromptTemplateView);
+            .RequireScope("dhole.ai.prompt-templates.view");
 
         group
             .MapGet("/{promptTemplateId:guid}", GetPromptTemplateByIdAsync)
-            .RequireScope(AiConstants.Scopes.PromptTemplateView);
+            .RequireScope("dhole.ai.prompt-templates.view-detail");
 
         group
             .MapPost("/", CreatePromptTemplateAsync)

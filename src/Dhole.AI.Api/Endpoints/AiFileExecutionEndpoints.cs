@@ -19,7 +19,7 @@ public static class AiFileExecutionEndpoints
         app.MapPost("/api/ai/executions/chat-file", ExecuteAsync)
             .WithTags("AI Executions")
             .RequireAuthorization()
-            .RequireScope(AiConstants.Scopes.ExecutionExecute)
+            .RequireScope("dhole.ai.executions.chat-file")
             .DisableAntiforgery();
 
         return app;

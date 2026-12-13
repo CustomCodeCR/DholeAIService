@@ -25,27 +25,27 @@ public static class AiExecutionEndpoints
             .WithTags("AI Executions")
             .RequireAuthorization();
 
-        group.MapGet("/", GetExecutionsAsync).RequireScope(AiConstants.Scopes.ExecutionView);
+        group.MapGet("/", GetExecutionsAsync).RequireScope("dhole.ai.executions.view");
 
         group
             .MapGet("/{executionId:guid}", GetExecutionByIdAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionView);
+            .RequireScope("dhole.ai.executions.view-detail");
 
         group
             .MapPost("/chat", ExecuteChatAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionExecute);
+            .RequireScope("dhole.ai.executions.chat");
 
         group
             .MapPost("/structured", ExecuteStructuredAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionExecute);
+            .RequireScope("dhole.ai.executions.structured");
 
         group
             .MapPost("/embeddings", ExecuteEmbeddingsAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionExecute);
+            .RequireScope("dhole.ai.executions.embeddings");
 
         group
             .MapPost("/{executionId:guid}/cancel", CancelExecutionAsync)
-            .RequireScope(AiConstants.Scopes.ExecutionCancel);
+            .RequireScope("dhole.ai.executions.cancel");
 
         return app;
     }

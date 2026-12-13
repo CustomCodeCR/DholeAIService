@@ -1,3 +1,4 @@
+using Dhole.AI.Worker.EmailAnalysis;
 using System.Net;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -37,7 +38,11 @@ internal sealed class DataExtractionInternalEndpointHealthCheck(
             "api/internal/data-extraction/ai-email-requests/"
                 + Guid.Empty
         );
+        var key = DataExtractionMachineCredentials.Read(configuration, read: true);
+        if (key is null || baseUri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(baseUri.UserInfo))
+            return HealthCheckResult.Degraded("Credencial o URL interna de DataExtraction inválida.");
         using var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
+        request.Headers.Add(DataExtractionMachineCredentials.ReadHeader, key);
 
         try
         {

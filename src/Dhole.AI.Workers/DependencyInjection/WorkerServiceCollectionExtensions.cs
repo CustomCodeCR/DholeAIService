@@ -24,7 +24,8 @@ public static class WorkerServiceCollectionExtensions
             .AddHttpClient<
                 IDataExtractionAiEmailRequestClient,
                 DataExtractionAiEmailRequestClient
-            >(client => client.Timeout = Timeout.InfiniteTimeSpan);
+            >(client => client.Timeout = Timeout.InfiniteTimeSpan)
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddHttpClient(
             DataExtractionInternalEndpointHealthCheck.HttpClientName,
             client =>
@@ -36,7 +37,7 @@ public static class WorkerServiceCollectionExtensions
                         5
                     )
                 )
-        );
+        ).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
         services.AddAiMessaging(configuration);
         services.AddAiStreamHandlers();

@@ -44,7 +44,7 @@ public static class AiLogisticsV2Endpoints
 
         group
             .MapPost("/nearest-ports", RecommendNearestPortsAsync)
-            .RequireScope(PricingWorkspaceScope);
+            .RequireScope("dhole.ai.logistics.nearest-ports");
 
         return app;
     }

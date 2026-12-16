@@ -1,6 +1,7 @@
 using CustomCodeFramework.Api.DependencyInjection;
 using CustomCodeFramework.Api.Swagger;
 using CustomCodeFramework.Core.Abstractions;
+using Dhole.AI.Api.Authorization;
 using Dhole.AI.Api.Endpoints;
 using Dhole.AI.Api.BackgroundServices;
 using Dhole.AI.Api.Grpc;
@@ -16,6 +17,12 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
+// Match the finite ecosystem header budget for granular JWT claims.
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestHeadersTotalSize = 128 * 1024;
+    options.Limits.Http2.MaxRequestHeaderFieldSize = 128 * 1024;
+});
 
 const string CorsPolicyName = "DholeWebCors";
 
@@ -151,6 +158,28 @@ using (var scope = app.Services.CreateScope())
 
     await dbContext.Database.MigrateAsync();
 }
+
+// Dhole API Manager: authenticated runtime inventory, not a public proxy.
+app.MapGet("/api/internal/third-party-route-catalog", (HttpContext http) =>
+{
+    if (!RouteCatalogAuthorization.Allows(http)) return (IResult)Results.StatusCode(StatusCodes.Status403Forbidden);
+    var routes = new List<object>();
+    foreach (var source in ((Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)app).DataSources)
+        foreach (var endpoint in source.Endpoints.OfType<Microsoft.AspNetCore.Routing.RouteEndpoint>())
+        {
+            var methods = endpoint.Metadata.GetMetadata<Microsoft.AspNetCore.Routing.HttpMethodMetadata>()?.HttpMethods;
+            if (methods is null || endpoint.RoutePattern.RawText is not { } path) continue;
+            foreach (var method in methods)
+                if (method is "GET" or "POST" or "PUT" or "PATCH" or "DELETE")
+                    routes.Add(new { method, path = "/" + path.TrimStart('/') });
+        }
+    return (IResult)Results.Ok(routes);
+}).RequireAuthorization().ExcludeFromDescription();
+
+
+
+
+
 
 app.Run();
 

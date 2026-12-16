@@ -26,11 +26,11 @@ public static class AiConnectionEndpoints
             .WithTags("AI Connections")
             .RequireAuthorization();
 
-        group.MapGet("/", GetConnectionsAsync).RequireScope(AiConstants.Scopes.ConnectionView);
+        group.MapGet("/", GetConnectionsAsync).RequireScope("dhole.ai.connections.view");
 
         group
             .MapGet("/{connectionId:guid}", GetConnectionByIdAsync)
-            .RequireScope(AiConstants.Scopes.ConnectionView);
+            .RequireScope("dhole.ai.connections.view-detail");
 
         group.MapPost("/", CreateConnectionAsync).RequireScope(AiConstants.Scopes.ConnectionCreate);
 

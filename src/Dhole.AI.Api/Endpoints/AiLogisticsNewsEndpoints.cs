@@ -21,7 +21,7 @@ public static class AiLogisticsNewsEndpoints
 
         group
             .MapPost("/analyze", AnalyzeAsync)
-            .RequireScope(PricingWorkspaceScope);
+            .RequireScope("dhole.ai.logistics.analyze-news");
 
         return app;
     }

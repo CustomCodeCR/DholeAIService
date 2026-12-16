@@ -127,11 +127,11 @@ jobs:
             fi
             rm -rf .dhole-system
             if (( attempt == 5 )); then
-              echo '::error::DholeSystem checkout unavailable after 5 attempts; inspect runner DNS and HTTPS.'
+              echo '::error::DholeSystem checkout unavailable after 5 attempts; verify runner DNS and HTTPS connectivity.'
               getent ahostsv4 github.com || true
               exit 1
             fi
-            echo "::warning::Transient checkout failure, retry $attempt/5"
+            echo "::warning::Transient DholeSystem clone failure, retry $attempt/5"
             sleep $((attempt * 5))
           done
           mkdir -p "$RUNNER_TEMP/dhole-env"

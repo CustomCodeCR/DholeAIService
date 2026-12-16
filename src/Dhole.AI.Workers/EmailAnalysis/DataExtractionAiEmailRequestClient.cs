@@ -57,6 +57,7 @@ internal sealed class DataExtractionAiEmailRequestClient(
     {
         var endpoint = ResolveEndpoint(payloadUrl);
         using var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
+        DataExtractionMachineCredentials.Attach(request, configuration, read: true);
         using var timeout = CreateTimeout(cancellationToken);
         using var response = await httpClient.SendAsync(
             request,
@@ -97,12 +98,12 @@ internal sealed class DataExtractionAiEmailRequestClient(
         );
         var reconcileUrl = new Uri(endpoint, CanonicalRequestPath + "reconcile");
         using var timeout = CreateTimeout(cancellationToken);
-        using var response = await httpClient.PostAsJsonAsync(
-            reconcileUrl,
-            new { requestIds },
-            JsonOptions,
-            timeout.Token
-        );
+        using var request = new HttpRequestMessage(HttpMethod.Post, reconcileUrl)
+        {
+            Content = JsonContent.Create(new { requestIds }, options: JsonOptions)
+        };
+        DataExtractionMachineCredentials.Attach(request, configuration, read: false);
+        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<AiEmailReconciliationResponse>(
             JsonOptions,
@@ -255,6 +256,8 @@ internal sealed class DataExtractionAiEmailRequestClient(
             );
         }
 
+        if (baseUri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(baseUri.UserInfo))
+            throw RejectedPayloadUrl();
         var canonicalPath = ResolveCanonicalPath(value);
         return new Uri(baseUri, canonicalPath.TrimStart('/'));
     }
@@ -300,7 +303,7 @@ internal sealed class DataExtractionAiEmailRequestClient(
             throw RejectedPayloadUrl();
         }
 
-        return canonical + query;
+        return CanonicalRequestPath + Guid.Parse(identifier).ToString("D") + query;
     }
 
     private static AiEmailJobException RejectedPayloadUrl()

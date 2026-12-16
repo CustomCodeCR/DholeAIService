@@ -25,11 +25,11 @@ public static class AiModelEndpoints
             .WithTags("AI Models")
             .RequireAuthorization();
 
-        group.MapGet("/", GetModelsAsync).RequireScope(AiConstants.Scopes.ModelView);
+        group.MapGet("/", GetModelsAsync).RequireScope("dhole.ai.models.view");
 
         group
             .MapGet("/{modelId:guid}", GetModelByIdAsync)
-            .RequireScope(AiConstants.Scopes.ModelView);
+            .RequireScope("dhole.ai.models.view-detail");
 
         group.MapPost("/", CreateModelAsync).RequireScope(AiConstants.Scopes.ModelCreate);
 
